@@ -1,4 +1,4 @@
-rootProject.name = "KotlinProject"
+rootProject.name = "kotlin-wasm-oom-example"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
