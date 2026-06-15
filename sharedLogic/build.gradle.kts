@@ -1,30 +1,29 @@
+@file:OptIn(ExperimentalWasmDsl::class)
+
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
-    
 }
 
 kotlin {
-    js {
-        outputModuleName = "sharedLogic"
-        browser()
-        binaries.library()
-        generateTypeScriptDefinitions()
-        compilerOptions {
-            target = "es2015"
-            optIn.add("kotlin.js.ExperimentalJsExport")
+    wasmJs {
+        binaries.executable()
+        browser {
+            testTask {
+                enabled = false
+            }
+
         }
+        generateTypeScriptDefinitions()
     }
     
     
     sourceSets {
         commonMain.dependencies {
-            // put your Multiplatform dependencies here
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
-        }
-        jsMain.dependencies {
-            implementation(libs.wrappers.browser)
         }
     }
 }
