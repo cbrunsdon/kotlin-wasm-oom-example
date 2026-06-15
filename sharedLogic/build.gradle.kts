@@ -7,13 +7,14 @@ plugins {
 }
 
 kotlin {
+    jvmToolchain(26)
+
     wasmJs {
         binaries.executable()
         browser {
             testTask {
                 enabled = false
             }
-
         }
         generateTypeScriptDefinitions()
     }
