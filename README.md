@@ -1,5 +1,7 @@
 ## Sample project exposing two errors in wasm IR compilation:
 
+See the [Related Issue](https://youtrack.jetbrains.com/issue/KT-87078)
+
 ```
 > Task :sharedLogic:compileKotlinWasmJs FAILED
 e: java.lang.OutOfMemoryError: Java heap space
